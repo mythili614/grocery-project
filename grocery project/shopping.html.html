@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping | The Market</title>
+
+<!-- SAME FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- SAME ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== SAME CSS AS INDEX ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito Sans', sans-serif;
+}
+
+/* HEADER */
+.top-header{
+  background:#fff;
+  padding:20px 60px 10px;
+}
+
+/* FLEX ROW */
+.header-container{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+/* LOGO */
+.logo img{
+  height:60px;
+}
+
+/* SEARCH */
+.search-bar{
+  flex:1;
+  background:#4CAF50;
+  border-radius:40px;
+  padding:18px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.search-bar input{
+  border:none;
+  background:transparent;
+  outline:none;
+  color:#fff;
+  font-size:16px;
+  width:100%;
+}
+
+.search-bar input::placeholder{
+  color:#eaffea;
+}
+
+.search-icon{
+  color:#fff;
+  font-size:20px;
+}
+
+/* ICONS */
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:20px;
+}
+
+.profile{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+/* NAV MENU */
+.nav-menu{
+  margin-top:15px;
+  display:flex;
+  gap:30px;
+  font-size:16px;
+}
+
+.nav-menu a{
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+}
+
+.nav-menu a.active{
+  color:#4CAF50;
+}
+
+/* ===== SHOP CONTAINER ===== */
+.shop-container{
+  max-width:1200px;
+  margin:50px auto;
+  padding:0 20px;
+  display:block;   /* 🔥 flex remove */
+}
+
+/* ===== PRODUCTS GRID ===== */
+.products-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:30px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.p-card{
+  width:auto !important;   /* ❌ 100% remove */
+  max-width:100%;
+  background:#f2f2f2;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* IMAGE AREA */
+.p-img{
+  position:relative;
+  background:#fff;
+  padding:15px;
+  height:200px;              /* 🔥 FIX */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* IMAGE */
+.p-img img{
+  width:100%;
+  height:100%;               /* 🔥 FIX */
+  object-fit:contain;        /* 🔥 VERY IMPORTANT */
+}
+
+
+.offer{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#c8f000;
+  font-size:13px;
+  font-weight:700;
+  padding:6px 8px;
+  border-radius:6px;
+}
+
+.fav{
+  position:absolute;
+  top:10px;
+  right:10px;
+  color:#0fa958;
+  font-size:18px;
+}
+
+/* BODY */
+.p-body{
+  padding:15px;
+}
+
+/* ROW FLEX */
+.p-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+/* CATEGORY */
+.cat{
+  color:#2eaf3a;
+  font-weight:600;
+}
+
+/* RATING */
+.rate{
+  font-size:14px;
+  font-weight:600;
+}
+
+/* TITLE */
+.p-body h4{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+/* WEIGHT */
+.wt{
+  color:#777;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+/* PRICE */
+.price{
+  font-size:20px;
+  font-weight:700;
+}
+
+/* ADD BUTTON */
+.add-btn{
+  background:#fff;
+  border:1px solid #333;
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.add-btn:hover{
+  background:#4CAF50;
+  color:#fff;
+  border-color:#4CAF50;
+}
+
+
+
+
+
+
+.footer{
+  background:#F29B03;
+  padding:60px 80px 20px;
+  color:#000;
+  font-family:'Nunito Sans', sans-serif;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr 1fr;
+  gap:40px;
+}
+
+/* LEFT */
+.footer-logo{
+  width:120px;
+  margin-bottom:20px;
+}
+
+.profile-img img{
+  width:140px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.follow{
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.social{
+  display:flex;
+  gap:15px;
+}
+
+.social i{
+  background:#fff;
+  color:#000;
+  padding:12px;
+  border-radius:8px;
+  font-size:18px;
+}
+
+/* COLUMNS */
+.footer-col h4{
+  margin-bottom:15px;
+  font-weight:700;
+}
+
+.footer-col p{
+  margin-bottom:10px;
+  cursor:pointer;
+}
+
+/* BOTTOM */
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .products-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px){
+  .products-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== SAME HEADER ===== -->
+
+
+  <header class="top-header">
+  <div class="header-container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="logo.png" alt="The Market" />
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search product category">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- RIGHT ICONS -->
+    <div class="header-icons">
+      <img class="profile" src="Frame 30485.png" alt="profile">
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <i class="fa-regular fa-bell"></i>
+    </div>
+
+  </div>
+
+  <!-- NAV MENU -->
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html" class="active">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact us</a>
+    <a href="about.html">About us</a>
+  </nav>
+</header>
+
+<!-- ===== CONTINUE PRODUCTS (NEXT ROW) ===== -->
+
+<section class="shop-container">
+
+  <div class="products-grid">
+
+    <div class="p-card">
+      <div class="p-img">
+        <span class="offer">20%<br>off</span>
+        <span class="fav">❤</span>
+        <img src="banana.png">
+      </div>
+      <div class="p-body">
+        <div class="p-row">
+          <span class="cat">Fruits</span>
+          <span class="rate">★ 4.5</span>
+        </div>
+        <h4>Banana</h4>
+        <p class="wt">500g</p>
+        <div class="p-row">
+          <span class="price">$14</span>
+          <button class="add-btn">Add 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-img">
+        <span class="offer">20%<br>off</span>
+        <span class="fav">❤</span>
+        <img src="choc.png">
+      </div>
+      <div class="p-body">
+        <div class="p-row">
+          <span class="cat">Snacks & Sweets</span>
+          <span class="rate">★ 4.5</span>
+        </div>
+        <h4>Box of Chocolate</h4>
+        <p class="wt">750g</p>
+        <div class="p-row">
+          <span class="price">$234</span>
+          <button class="add-btn">Add 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-img">
+        <span class="offer">20%<br>off</span>
+        <span class="fav">❤</span>
+        <img src="redd.png">
+      </div>
+      <div class="p-body">
+        <div class="p-row">
+          <span class="cat">vegetable</span>
+          <span class="rate">★ 4.5</span>
+        </div>
+        <h4>Red Onion</h4>
+        <p class="wt">750g</p>
+        <div class="p-row">
+          <span class="price">$114</span>
+          <button class="add-btn">Add 🛒</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-card">
+      <div class="p-img">
+        <span class="offer">20%<br>off</span>
+        <span class="fav">❤</span>
+        <img src="kk.png">
+      </div>
+      <div class="p-body">
+        <div class="p-row">
+          <span class="cat">Fruit</span>
+          <span class="rate">★ 4.5</span>
+        </div>
+        <h4>Fresh Green Apple</h4>
+        <p class="wt">250g</p>
+        <div class="p-row">
+          <span class="price">$320</span>
+          <button class="add-btn">Add 🛒</button>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="Borges-Extra-Light-Olive-Oil.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Grocery</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Olive Oil</h4>
+    <p class="wt">500l</p>
+    <div class="p-row">
+      <span class="price">$450</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="Bhagyalakshmi-Ragi-Flour.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Grocery</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Ragi Flour</h4>
+    <p class="wt">750g</p>
+    <div class="p-row">
+      <span class="price">$234</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="Gold-Winner-Refined-Sunflower-Oil-Jar.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Grocery</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Gold Winner</h4>
+    <p class="wt">750g</p>
+    <div class="p-row">
+      <span class="price">$114</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="Bhagyalakshmi-Ragi-Flour.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Grocery</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Ragi Flour</h4>
+    <p class="wt">250g</p>
+    <div class="p-row">
+      <span class="price">$320</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="29.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Fruits</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Red onion</h4>
+    <p class="wt">750g</p>
+    <div class="p-row">
+      <span class="price">$114</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="Double-Horse-Puttupodi-White.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Grocery</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Rice Flour</h4>
+    <p class="wt">500g</p>
+    <div class="p-row">
+      <span class="price">$332</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="3.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Fruits</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Pomegranate</h4>
+    <p class="wt">1kg</p>
+    <div class="p-row">
+      <span class="price">$144</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="6.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Fruits</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Dragon fruit</h4>
+    <p class="wt">730g</p>
+    <div class="p-row">
+      <span class="price">$536</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LEFT -->
+    <div class="footer-left">
+      <img src="logo.png" class="footer-logo">
+
+      <div class="profile-img">
+        <img src="1eac1217-55f9-47c9-b7c1-fb018280bd68 1.png">
+      </div>
+
+      <p class="follow">Follow Us On :</p>
+
+      <div class="social">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+    </div>
+
+    <!-- COMPANY -->
+    <div class="footer-col">
+      <h4>company</h4>
+      <p>About us</p>
+      <p>Blog</p>
+      <p>Contact us</p>
+      <p>Career</p>
+    </div>
+
+    <!-- CUSTOMER SERVICE -->
+    <div class="footer-col">
+      <h4>Customer service</h4>
+      <p>My Account</p>
+      <p>Track your order</p>
+      <p>Return</p>
+      <p>FAQ</p>
+    </div>
+
+    <!-- INFORMATION -->
+    <div class="footer-col">
+      <h4>Our information</h4>
+      <p>Privacy</p>
+      <p>User terms&Conditions</p>
+      <p>Return Policy</p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact info</h4>
+      <p>123-456-789</p>
+      <p>example@gmail.com</p>
+      <p>72,north street</p>
+      <p>Mumbai-001</p>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2025 My market. All rights reserved.</p>
+    <p>Terms & Conditions | Privacy Policy</p>
+  </div>
+</footer>
+
+
+
+
+
+</body>
+</html>

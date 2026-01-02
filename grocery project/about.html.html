@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping | The Market</title>
+
+<!-- SAME FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- SAME ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== SAME CSS AS INDEX ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito Sans', sans-serif;
+}
+
+/* HEADER */
+.top-header{
+  background:#fff;
+  padding:20px 60px 10px;
+}
+
+/* FLEX ROW */
+.header-container{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+/* LOGO */
+.logo img{
+  height:60px;
+}
+
+/* SEARCH */
+.search-bar{
+  flex:1;
+  background:#4CAF50;
+  border-radius:40px;
+  padding:18px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.search-bar input{
+  border:none;
+  background:transparent;
+  outline:none;
+  color:#fff;
+  font-size:16px;
+  width:100%;
+}
+
+.search-bar input::placeholder{
+  color:#eaffea;
+}
+
+.search-icon{
+  color:#fff;
+  font-size:20px;
+}
+
+/* ICONS */
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:20px;
+}
+
+.profile{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+/* NAV MENU */
+.nav-menu{
+  margin-top:15px;
+  display:flex;
+  gap:30px;
+  font-size:16px;
+}
+
+.nav-menu a{
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+}
+
+.nav-menu a.active{
+  color:#4CAF50;
+}
+
+.about-section{
+  max-width:1200px;
+  margin:60px auto;
+  padding:0 40px;
+  font-family:'Nunito Sans', sans-serif;
+}
+
+.about-title{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:40px;
+}
+
+/* MAIN LAYOUT */
+.about-wrapper{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+/* IMAGE */
+.about-image{
+  position:relative;
+}
+
+.about-image img{
+  width:100%;
+  border-radius:16px;
+}
+
+/* PLAY BUTTON */
+.play-btn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:60px;
+  height:60px;
+  background:red;
+  color:#fff;
+  font-size:26px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.about-small{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.about-heading{
+  font-size:36px;
+  line-height:1.3;
+  margin-bottom:20px;
+}
+
+.about-heading span{
+  color:#2eaf3a;
+}
+
+.about-desc{
+  font-size:16px;
+  line-height:1.8;
+  color:#555;
+  max-width:520px;
+}
+
+/* FOUNDER */
+.founder{
+  margin-top:40px;
+}
+
+.founder h4{
+  font-size:22px;
+}
+
+.founder p{
+  color:#777;
+  margin-top:6px;
+}
+
+/* FOUNDER IMAGE */
+.founder-image{
+  margin-top:25px;
+  max-width:420px;
+}
+
+.founder-image img{
+  width:100%;
+  border-radius:16px;
+  display:block;
+}
+
+
+/* ===== TEAM SECTION ===== */
+.team-section{
+  text-align:center;
+  padding:80px 60px;
+}
+
+.team-small{
+  font-size:14px;
+  color:#555;
+  margin-bottom:10px;
+}
+
+.team-title{
+  font-size:32px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.team-highlight{
+  font-size:32px;
+  font-weight:700;
+  color:#2eaf3a;
+  margin-bottom:50px;
+}
+
+/* GRID */
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:50px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+/* CARD */
+.team-card img{
+  width:100%;
+  height:380px;
+  object-fit:cover;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+.team-card h4{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:5px;
+}
+
+.team-card p{
+  font-size:15px;
+  color:#555;
+}
+
+
+.site-footer{
+  background:#f4a300;
+  padding:60px 80px 30px;
+  font-family:'Nunito Sans',sans-serif;
+}
+
+.footer-wrapper{
+  display:grid;
+  grid-template-columns:1.3fr repeat(4,1fr);
+  gap:50px;
+  align-items:start;
+}
+
+.footer-logo{
+  width:120px;
+  margin-bottom:15px;
+}
+
+.footer-user img{
+  width:110px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.follow-text{
+  font-weight:600;
+  margin:10px 0;
+}
+
+.social-icons{
+  display:flex;
+  gap:14px;
+}
+
+.social-icons i{
+  background:#fff;
+  color:#000;
+  padding:10px;
+  border-radius:6px;
+  font-size:18px;
+}
+
+.footer-col h4{
+  font-size:18px;
+  margin-bottom:16px;
+  font-weight:700;
+}
+
+.footer-col a{
+  display:block;
+  margin-bottom:10px;
+  color:#000;
+  font-weight:500;
+}
+
+.footer-col p{
+  margin-bottom:10px;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  font-size:14px;
+}
+
+.footer-bottom span{
+  display:block;
+  margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== SAME HEADER ===== -->
+
+
+  <header class="top-header">
+  <div class="header-container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="logo.png" alt="The Market" />
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search product category">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- RIGHT ICONS -->
+    <div class="header-icons">
+      <img class="profile" src="Frame 30485.png" alt="profile">
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <i class="fa-regular fa-bell"></i>
+    </div>
+
+  </div>
+
+  <!-- NAV MENU -->
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact us</a>
+    <a href="about.html">About us</a>
+  </nav>
+</header>
+<section class="about-section">
+
+  <h2 class="about-title">About Us</h2>
+
+  <div class="about-wrapper">
+
+    <!-- LEFT IMAGE -->
+    <div class="about-image">
+      <img src="Group 30729.png"About grocery">
+      <div class="play-btn">▶</div>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="about-content">
+      <p class="about-small">About us</p>
+
+      <h3 class="about-heading">
+        Your Trusted Partner in <br>
+        <span>Fresh Grocery Delivery</span>
+      </h3>
+
+      <p class="about-desc">
+        A grocery store is a retail store that primarily sells a general
+        line of food, such as fruits, vegetables, meat, poultry,
+        canned and frozen foods. Synonyms for grocery stores
+        include supermarkets and food stores.
+      </p>
+
+      <div class="founder">
+  <h4>Jenny Alexa</h4>
+  <p>Our Founder</p>
+
+  <!-- FOUNDER IMAGE -->
+  <div class="founder-image">
+    <img src="istockphoto-2178135555-612x612.png" alt="Jenny Alexa Founder">
+  </div>
+</div>
+
+  </div>
+</section>
+<section class="team-section">
+  <p class="team-small">Our team</p>
+  <h2 class="team-title">Meet The Passionate</h2>
+  <h3 class="team-highlight">Team Behind Our Success</h3>
+
+  <div class="team-grid">
+
+    <!-- CARD 1 -->
+    <div class="team-card">
+      <img src="istockphoto-2207874292-612x612.png" alt="Bessi Cooper">
+      <h4>BessiCooper</h4>
+      <p>CEO</p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="team-card">
+      <img src="istockphoto-1889337604-612x612.png" alt="Jane Cooper">
+      <h4>JaneCooper</h4>
+      <p>General Manager</p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="team-card">
+      <img src="istockphoto-927771720-612x612.png" alt="Robert Axe">
+      <h4>Robert Axe</h4>
+      <p>Sales executive</p>
+    </div>
+
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="footer-wrapper">
+
+    <!-- LEFT BRAND -->
+    <div class="footer-brand">
+      <img src="logo.png" class="footer-logo" alt="The Market">
+      <div class="footer-user">
+        <img src="woman.png" alt="">
+      </div>
+
+      <p class="follow-text">Follow Us On :</p>
+      <div class="social-icons">
+        <i class="fa-brands fa-facebook-f"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+    </div>
+
+    <!-- COMPANY -->
+    <div class="footer-col">
+      <h4>company</h4>
+      <a>About us</a>
+      <a>Blog</a>
+      <a>Contact us</a>
+      <a>Career</a>
+    </div>
+
+    <!-- CUSTOMER SERVICE -->
+    <div class="footer-col">
+      <h4>Customer service</h4>
+      <a>My Account</a>
+      <a>Track your order</a>
+      <a>Return</a>
+      <a>FAQ</a>
+    </div>
+
+    <!-- INFO -->
+    <div class="footer-col">
+      <h4>Our information</h4>
+      <a>Privacy</a>
+      <a>User terms&Conditions</a>
+      <a>Return Policy</a>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact info</h4>
+      <p>123-456-789</p>
+      <p>example@gmail.com</p>
+      <p>72,north street</p>
+      <p>Mumbai-001</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 My market. All rights reserved.<br>
+    <span>Terms & Conditions | Privacy Policy</span>
+  </div>
+</footer>
+
+</body>
+</html>

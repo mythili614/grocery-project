@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopping | The Market</title>
+
+<!-- SAME FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- SAME ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== SAME CSS AS INDEX ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Nunito Sans', sans-serif;
+}
+
+/* HEADER */
+.top-header{
+  background:#fff;
+  padding:20px 60px 10px;
+}
+
+/* FLEX ROW */
+.header-container{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+/* LOGO */
+.logo img{
+  height:60px;
+}
+
+/* SEARCH */
+.search-bar{
+  flex:1;
+  background:#4CAF50;
+  border-radius:40px;
+  padding:18px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.search-bar input{
+  border:none;
+  background:transparent;
+  outline:none;
+  color:#fff;
+  font-size:16px;
+  width:100%;
+}
+
+.search-bar input::placeholder{
+  color:#eaffea;
+}
+
+.search-icon{
+  color:#fff;
+  font-size:20px;
+}
+
+/* ICONS */
+.header-icons{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:20px;
+}
+
+.profile{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+
+/* NAV MENU */
+.nav-menu{
+  margin-top:15px;
+  display:flex;
+  gap:30px;
+  font-size:16px;
+}
+
+.nav-menu a{
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+}
+
+.nav-menu a.active{
+  color:#4CAF50;
+}
+
+/* ===== PAGE WRAPPER FIX ===== */
+.category-wrapper{
+  max-width:1400px;
+  margin:40px auto;
+  padding:0 20px;
+
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:40px;
+}
+
+/* ===== FILTER PANEL ===== */
+.filter-panel{
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  padding:30px;
+  height:fit-content;
+}
+
+.filter-btn{
+  width:100%;
+  padding:14px;
+  font-size:18px;
+  background:#fff;
+  border:1px solid #000;
+  border-radius:10px;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+}
+
+.filter-image{
+  margin-top:25px;
+  width:100%;
+  border-radius:12px;
+  overflow:hidden;
+}
+
+.filter-image img{
+  width:100%;
+  height:auto;          
+  display:block;
+  border-radius:12px;
+}
+/* ===== RIGHT CONTENT ===== */
+.category-content{
+  width:100%;
+}
+
+/* ===== GRID FIX ===== */
+.products-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3, 1fr) !important;
+  gap:30px;
+}
+
+/* ===== CARD FIX ===== */
+.p-card{
+  width:100% !important;
+  max-width:100%;
+}
+
+/* ===== IMAGE FIX (VERY IMPORTANT) ===== */
+.p-img{
+  position:relative;   /* 🔥 MISSING PART */
+  height:220px;
+  width:100%;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.p-img img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* BADGES */
+.offer{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#c8f000;
+  padding:6px 8px;
+  font-size:13px;
+  font-weight:700;
+  border-radius:6px;
+}
+
+.fav{
+  position:absolute;
+  top:12px;
+  right:12px;
+  color:#0fa958;
+  font-size:18px;
+}
+
+/* BODY */
+.p-body{
+  padding:16px;
+}
+
+.p-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+}
+
+.cat{
+  color:#2eaf3a;
+  font-weight:600;
+}
+
+.rate{
+  font-weight:600;
+}
+
+.wt{
+  color:#777;
+  margin-bottom:10px;
+}
+
+.price{
+  font-size:20px;
+  font-weight:700;
+}
+
+.add-btn{
+  border:1px solid #333;
+  padding:6px 14px;
+  border-radius:20px;
+  background:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.add-btn:hover{
+  background:#4CAF50;
+  color:#fff;
+  border-color:#4CAF50;
+}
+
+
+
+.products-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  gap:30px;
+  align-items:stretch;
+}
+
+/* ===== CARD RESET ===== */
+.p-card{
+  width:auto !important;
+  max-width:100% !important;
+  display:block !important;
+}
+
+.footer{
+  background:#F5A300;
+  padding:40px 60px 20px;
+  color:#000;
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr;
+  gap:40px;
+  align-items:flex-start;
+}
+
+.footer-logo img{
+  height:80px;
+}
+
+.footer-col h4{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.footer-col p{
+  margin:6px 0;
+  font-size:15px;
+}
+
+.footer-bottom{
+  margin-top:30px;
+  text-align:center;
+  font-size:14px;
+}
+
+.footer-bottom p{
+  margin:6px 0;
+}
+
+.social{
+  margin-top:10px;
+  display:flex;
+  justify-content:flex-end;
+  gap:15px;
+}
+
+.social i{
+  font-size:20px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== SAME HEADER ===== -->
+
+
+  <header class="top-header">
+  <div class="header-container">
+
+    <!-- LOGO -->
+    <div class="logo">
+      <img src="logo.png" alt="The Market" />
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search product category">
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <!-- RIGHT ICONS -->
+    <div class="header-icons">
+      <img class="profile" src="Frame 30485.png" alt="profile">
+      <i class="fa-regular fa-heart"></i>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <i class="fa-regular fa-bell"></i>
+    </div>
+
+  </div>
+
+  <!-- NAV MENU -->
+  <nav class="nav-menu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact us</a>
+    <a href="about.html">About us</a>
+  </nav>
+</header>
+
+
+
+<section class="category-wrapper">
+
+  <!-- LEFT FILTER -->
+  <aside class="filter-panel">
+    <button class="filter-btn">
+    Filter <span>⌄</span>
+  </button>
+
+  <!-- IMAGE BELOW FILTER -->
+  <div class="filter-image">
+    <img src="Frame 30678.png" alt="Filter Banner">
+  </div>
+  </aside>
+
+  <!-- RIGHT CONTENT -->
+  <main class="category-content">
+
+    <h2 class="page-title">Categories</h2>
+
+
+    <div class="products-grid">
+
+      <!-- CARD 1 -->
+      <div class="p-card">
+        <div class="p-img">
+          <span class="offer">20%<br>off</span>
+          <span class="fav">❤</span>
+          <img src="bhgu.png">
+        </div>
+        <div class="p-body">
+          <div class="p-row">
+            <span class="cat">Grocery</span>
+            <span class="rate">★ 4.5</span>
+          </div>
+          <h4>Aashirvaad Attaa</h4>
+          <p class="wt">1kg</p>
+          <div class="p-row">
+            <span class="price">$200</span>
+            <button class="add-btn">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="p-card">
+        <div class="p-img">
+          <span class="offer">20%<br>off</span>
+          <span class="fav">❤</span>
+          <img src="cabbage.png">
+        </div>
+        <div class="p-body">
+          <div class="p-row">
+            <span class="cat">Vegetables</span>
+            <span class="rate">★ 4.5</span>
+          </div>
+          <h4>Cabbage</h4>
+          <p class="wt">750g</p>
+          <div class="p-row">
+            <span class="price">$134</span>
+            <button class="add-btn">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="p-card">
+        <div class="p-img">
+          <span class="offer">20%<br>off</span>
+          <span class="fav">❤</span>
+          <img src="Fortune-Besan.png">
+        </div>
+        <div class="p-body">
+          <div class="p-row">
+            <span class="cat">Grocery</span>
+            <span class="rate">★ 4.5</span>
+          </div>
+          <h4>Fortune Oil</h4>
+          <p class="wt">250g</p>
+          <div class="p-row">
+            <span class="price">$304</span>
+            <button class="add-btn">Add 🛒</button>
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <!-- CARD 4 -->
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="banana.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Fruit</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Banana</h4>
+    <p class="wt">250g</p>
+    <div class="p-row">
+      <span class="price">$320</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="choc.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Fruits</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Chacho</h4>
+    <p class="wt">500g</p>
+    <div class="p-row">
+      <span class="price">$56</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="p-card">
+  <div class="p-img">
+    <span class="offer">20%<br>off</span>
+    <span class="fav">❤</span>
+    <img src="redd.png">
+  </div>
+  <div class="p-body">
+    <div class="p-row">
+      <span class="cat">Vegetable</span>
+      <span class="rate">★ 4.5</span>
+    </div>
+    <h4>Red onion</h4>
+    <p class="wt">1kg</p>
+    <div class="p-row">
+      <span class="price">$98</span>
+      <button class="add-btn">Add 🛒</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="p-card">
+    <div class="p-img">
+      <span class="offer">20%<br>off</span>
+      <span class="fav">❤</span>
+      <img src="29.png">
+    </div>
+    <div class="p-body">
+      <div class="p-row">
+        <span class="cat">Vegetables</span>
+        <span class="rate">★ 4.5</span>
+      </div>
+      <h4>Red Onion</h4>
+      <p class="wt">750g</p>
+      <div class="p-row">
+        <span class="price">$114</span>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-card">
+    <div class="p-img">
+      <span class="offer">20%<br>off</span>
+      <span class="fav">❤</span>
+      <img src="Double-Horse-Puttupodi-White.png">
+    </div>
+    <div class="p-body">
+      <div class="p-row">
+        <span class="cat">Grocery</span>
+        <span class="rate">★ 4.5</span>
+      </div>
+      <h4>Rice Flour</h4>
+      <p class="wt">500g</p>
+      <div class="p-row">
+        <span class="price">$332</span>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-card">
+    <div class="p-img">
+      <span class="offer">20%<br>off</span>
+      <span class="fav">❤</span>
+      <img src="3.png">
+    </div>
+    <div class="p-body">
+      <div class="p-row">
+        <span class="cat">Fruits</span>
+        <span class="rate">★ 4.5</span>
+      </div>
+      <h4>Pomegranate</h4>
+      <p class="wt">1kg</p>
+      <div class="p-row">
+        <span class="price">$144</span>
+        <button class="add-btn">Add 🛒</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</main>
+</section>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LOGO LEFT -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="The Market">
+    </div>
+
+    <!-- ABOUT -->
+    <div class="footer-col">
+      <h4>About Us</h4>
+      <p>Who We Are</p>
+      <p>Our Mission</p>
+      <p>How It Works</p>
+      <p>Success</p>
+      <p>Courses</p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <p>Browse</p>
+      <p>Packages</p>
+      <p>Categories</p>
+      <p>Support</p>
+      <p>Blog</p>
+    </div>
+
+    <!-- FEATURE -->
+    <div class="footer-col">
+      <h4>Feature</h4>
+      <p>Designs</p>
+      <p>Full Stack</p>
+      <p>Web App</p>
+      <p>Marketing</p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact & Social</h4>
+      <p>123 Saik Street, Chennai, TN</p>
+      <p>+91-7867980-688</p>
+      <p>learn@creativelearn.com</p>
+    </div>
+
+    <!-- LOGO RIGHT -->
+    <div class="footer-logo">
+      <img src="logo.png" alt="The Market">
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    <p>© 2025 Creative learns. All rights reserved.</p>
+    <p><b>Terms & Conditions</b> | <b>Privacy Policy</b></p>
+
+    <div class="social">
+      <i class="fab fa-youtube"></i>
+      <i class="fab fa-google"></i>
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-twitter"></i>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
